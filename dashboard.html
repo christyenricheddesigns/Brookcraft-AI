@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Bookcraft.ai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon-wrapper">
+                        <svg class="logo-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="24" height="24" rx="6" fill="#8B5CF6"/>
+                            <path d="M6 18V6C6 4.89543 6.89543 4 8 4H18V16H8C6.89543 16 6 16.8954 6 18ZM6 18C6 19.1046 6.89543 20 8 20H18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 7H15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M11 11H15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Bookcraft.ai</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main Navigation</div>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#" class="nav-item active" id="menu-home">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" id="menu-new-books">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>New Books</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Projects</div>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#" class="nav-item" id="menu-cover-designer">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                <span>Cover Designer</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-item" id="menu-my-books">
+                                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                                <span>My Books</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item" id="menu-profile">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="signin.html" class="nav-item" id="menu-logout">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Top Header & Breadcrumbs -->
+            <header class="top-nav">
+                <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </button>
+                <div class="breadcrumbs" id="breadcrumbs">
+                    <span class="breadcrumb-item">Dashboard</span>
+                    <svg class="breadcrumb-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                    <span class="breadcrumb-item active" id="breadcrumb-active">Home</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Dynamic Views -->
+            <div class="view-container">
+
+                <!-- 1. HOME VIEW -->
+                <div class="dashboard-view active" id="view-home">
+                    <div class="home-hero">
+                        <h1 class="hero-title">Ready to Write?</h1>
+                        <p class="hero-subtitle">Let our AI help you craft the perfect book from start to finish</p>
+                    </div>
+
+                    <div class="home-actions-grid">
+                        <!-- Create New Book Choice Card -->
+                        <div class="choice-card">
+                            <div class="choice-header">
+                                <div class="choice-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="choice-title">Create New Book</h3>
+                            </div>
+                            <p class="choice-description">Start a fresh project with AI assistance</p>
+                            <button type="button" class="btn-gradient" id="btn-start-writing">Start Writing Now</button>
+                        </div>
+
+                        <!-- Design Cover Choice Card -->
+                        <div class="choice-card">
+                            <div class="choice-header">
+                                <div class="choice-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                                        <path d="M12 6V12L16 14"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="choice-title">Design Cover</h3>
+                            </div>
+                            <p class="choice-description">Create stunning book covers</p>
+                            <button type="button" class="btn-gradient btn-gradient-alt" id="btn-design-cover">Create a Book Cover</button>
+                        </div>
+                    </div>
+
+                    <!-- Writing Tip Box -->
+                    <div class="tip-card">
+                        <div class="tip-header">
+                            <svg class="tip-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+                            </svg>
+                            <h4 class="tip-title">AI Writing Tip</h4>
+                        </div>
+                        <p class="tip-content" id="tip-text">"Start each chapter with a compelling hook to keep readers engaged. Try asking a question or presenting a conflict right from the first sentence."</p>
+                        <div class="tip-footer">
+                            <div class="tip-pagination" id="tip-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                            <button type="button" class="btn-next-tip" id="btn-next-tip">
+                                <span>Next</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. CREATE BOOK: STEP 1 (BOOK DETAILS) -->
+                <div class="dashboard-view" id="view-step1">
+                    <div class="wizard-header">
+                        <h1 class="wizard-title">Create New Book</h1>
+                        <p class="wizard-subtitle">Let our AI help you craft the perfect book from start to finish</p>
+                    </div>
+
+                    <!-- Stepper Progress Bar Card -->
+                    <div class="stepper-card">
+                        <div class="stepper-labels">
+                            <span class="stepper-step">Step 1 of 4</span>
+                            <span class="stepper-pct">25% Complete</span>
+                        </div>
+                        <div class="stepper-progress-bar">
+                            <div class="stepper-progress-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Form Card -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <svg class="form-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                            <h2 class="form-card-title">Book Details</h2>
+                        </div>
+                        <p class="form-card-subtitle">Tell us about your book project</p>
+
+                        <form class="wizard-form" id="form-step1">
+                            <div class="form-group">
+                                <label for="book-title" class="form-label">Book Title *</label>
+                                <input type="text" id="book-title" class="form-input-field" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="book-genre" class="form-label">Genre *</label>
+                                    <div class="select-wrapper">
+                                        <select id="book-genre" class="form-input-field" required>
+                                            <option value="" disabled selected>Select genre</option>
+                                            <option value="fiction">Fiction</option>
+                                            <option value="non-fiction">Non-Fiction</option>
+                                            <option value="mystery">Mystery & Thriller</option>
+                                            <option value="sci-fi">Science Fiction</option>
+                                            <option value="fantasy">Fantasy</option>
+                                            <option value="biography">Biography</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="book-audience" class="form-label">Target Audience *</label>
+                                    <div class="select-wrapper">
+                                        <select id="book-audience" class="form-input-field" required>
+                                            <option value="" disabled selected>Select Audience</option>
+                                            <option value="young-adult">Young Adult</option>
+                                            <option value="new-adult">New Adult</option>
+                                            <option value="adult">Adult</option>
+                                            <option value="all-ages">All Ages</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="wizard-actions">
+                        <button type="button" class="btn-action-prev" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            <span>Previous</span>
+                        </button>
+                        <button type="button" class="btn-action-next" id="btn-next-to-step2">
+                            <span>Next Step</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. CREATE BOOK: STEP 2 (WRITING PREFERENCES) -->
+                <div class="dashboard-view" id="view-step2">
+                    <div class="wizard-header">
+                        <h1 class="wizard-title">Create New Book</h1>
+                        <p class="wizard-subtitle">Let our AI help you craft the perfect book from start to finish</p>
+                    </div>
+
+                    <!-- Stepper Progress Bar Card -->
+                    <div class="stepper-card">
+                        <div class="stepper-labels">
+                            <span class="stepper-step">Step 2 of 4</span>
+                            <span class="stepper-pct">25% Complete</span>
+                        </div>
+                        <div class="stepper-progress-bar">
+                            <div class="stepper-progress-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Card -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <svg class="form-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                            <h2 class="form-card-title">Writing Preferences</h2>
+                        </div>
+                        <p class="form-card-subtitle">Define your writing style and preferences</p>
+
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label class="form-label">Book Length *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-input-field">
+                                        <option value="" disabled selected>Book Length</option>
+                                        <option value="short">Short Story (5k - 10k words)</option>
+                                        <option value="novella">Novella (10k - 40k words)</option>
+                                        <option value="novel">Novel (40k - 80k words)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label class="form-label">Writing Style *</label>
+                                <div class="select-wrapper">
+                                    <select class="form-input-field">
+                                        <option value="" disabled selected>Writing Style</option>
+                                        <option value="descriptive">Descriptive & Detailed</option>
+                                        <option value="fast-paced">Fast-paced & Action-filled</option>
+                                        <option value="suspenseful">Suspenseful & Tense</option>
+                                        <option value="poetic">Poetic & Literary</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Switcher -->
+                        <div class="tab-switcher">
+                            <button type="button" class="tab-btn active" id="tab-write-desc">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                <span>Write Description</span>
+                            </button>
+                            <button type="button" class="tab-btn" id="tab-upload-content">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span>Upload Content</span>
+                            </button>
+                        </div>
+
+                        <!-- Tab contents wrapper -->
+                        <div class="tabs-content-pane">
+                            <!-- A. Write Description Content -->
+                            <div class="tab-content-view active" id="pane-write-desc">
+                                <div class="form-group">
+                                    <label for="book-desc" class="form-label">Book Description *</label>
+                                    <textarea id="book-desc" class="form-textarea-field" placeholder="Describe your book concept, main themes, characters, or key points, you want to cover" rows="6"></textarea>
+                                </div>
+                                <div class="tip-footer-text">The more details you provide, the better our AI can help structure your book.</div>
+                            </div>
+
+                            <!-- B. Upload Content Content -->
+                            <div class="tab-content-view" id="pane-upload-content">
+                                
+                                <!-- B1. Empty State (Image 4) -->
+                                <div class="upload-state active" id="upload-empty-state">
+                                    <div class="upload-info">
+                                        <h3 class="upload-title">Upload Your Content</h3>
+                                        <p class="upload-subtitle">Upload an existing outline, manuscript, or content file. Our AI will analyze and use it to create your book.</p>
+                                    </div>
+
+                                    <!-- Dashed Drag Drop Zone -->
+                                    <div class="drag-drop-zone" id="drag-drop-zone">
+                                        <input type="file" id="file-uploader" style="display: none;" accept=".txt,.docx,.pdf">
+                                        <div class="upload-icon-circle">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                <polyline points="17 8 12 3 7 8"></polyline>
+                                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                                            </svg>
+                                        </div>
+                                        <h4 class="drag-drop-title">Upload Your Content</h4>
+                                        <p class="drag-drop-subtitle">Drop your outline, manuscript, or content file here, or click to browse. Our AI will use this to enhance your book creation.</p>
+                                        <div class="format-badges">
+                                            <span class="badge">.docx</span>
+                                            <span class="badge">.txt</span>
+                                            <span class="badge">.pdf</span>
+                                        </div>
+                                        <button type="button" class="btn-upload-file" id="btn-browse-files">Upload File</button>
+                                    </div>
+                                </div>
+
+                                <!-- B2. Success State (Image 5) -->
+                                <div class="upload-state" id="upload-success-state">
+                                    <div class="upload-info">
+                                        <h3 class="upload-title">Upload Your Content</h3>
+                                        <p class="upload-subtitle">Upload an existing outline, manuscript, or content file. Our AI will analyze and use it to create your book.</p>
+                                    </div>
+
+                                    <!-- Uploaded File Item -->
+                                    <div class="uploaded-file-card">
+                                        <div class="file-card-details">
+                                            <div class="file-icon-box">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                                </svg>
+                                            </div>
+                                            <div class="file-meta">
+                                                <div class="file-name" id="display-file-name">Chapter 1_ Forgotten Faces.txt</div>
+                                                <div class="file-size" id="display-file-size">1.9 KB • Ready to use</div>
+                                            </div>
+                                        </div>
+                                        <div class="file-success-icon">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
+
+                                    <!-- Content Preview Block -->
+                                    <div class="preview-card">
+                                        <div class="preview-header">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                <polyline points="14 2 14 8 20 8"></polyline>
+                                            </svg>
+                                            <span>Content Preview</span>
+                                        </div>
+                                        <div class="preview-content-box" id="preview-text-content">
+                                            # Chapter 1: Forgotten Faces Detective Maya Santos stared at the missing person report, her coffee growing cold. Another case, another vanished life. But this one was different—the victim had been found alive, physically unharmed, but with no memory of the past six months. "That makes twelve this ...
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="wizard-actions">
+                        <button type="button" class="btn-action-prev" id="btn-prev-to-step1">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            <span>Previous</span>
+                        </button>
+                        <button type="button" class="btn-action-next" id="btn-next-to-finish">
+                            <span>Next Step</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Files -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -3,18 +3,71 @@
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  
+
+  // --- A. Authentication & Session Management ---
+  const path = window.location.pathname;
+  const isAuthPage = path.endsWith('signin.html') || 
+                     path.endsWith('create-account.html') || 
+                     path.endsWith('reset-password.html') || 
+                     path.endsWith('confirm-reset.html');
+  const isLandingPage = path.endsWith('index.html') || path.endsWith('/') || path.split('/').pop() === '';
+  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+  // Redirect logged-in users away from auth pages
+  if (currentUser && isAuthPage) {
+    window.location.href = 'dashboard.html';
+    return;
+  }
+
+  // Dynamic Navigation Updates on index.html
+  if (currentUser && isLandingPage) {
+    const authButtons = document.querySelector('.auth-buttons');
+    if (authButtons) {
+      authButtons.innerHTML = `
+        <a href="dashboard.html" class="btn-signup" id="btn-dashboard">Dashboard</a>
+        <a href="#" class="btn-login" id="btn-logout-landing">Logout</a>
+      `;
+      
+      const logoutBtn = document.getElementById('btn-logout-landing');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.removeItem('currentUser');
+          showToast('Logged out successfully!', 'success');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+        });
+      }
+    }
+
+    // Update Hero Actions & CTA Buttons
+    const startWritingBtn = document.getElementById('btn-start-writing');
+    if (startWritingBtn) {
+      startWritingBtn.setAttribute('href', 'dashboard.html');
+      startWritingBtn.textContent = 'Go to Dashboard';
+    }
+
+    const ctaBottomBtn = document.getElementById('btn-cta-bottom');
+    if (ctaBottomBtn) {
+      ctaBottomBtn.setAttribute('href', 'dashboard.html');
+      ctaBottomBtn.textContent = 'Go to Dashboard';
+    }
+  }
+
   // 1. Sticky Header Scroll Effect
   const header = document.getElementById('main-header');
-  const handleScroll = () => {
-    if (window.scrollY > 20) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  };
-  window.addEventListener('scroll', handleScroll);
-  handleScroll(); // Check on init
+  if (header) {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Check on init
+  }
 
   // 2. FAQ Accordion Functionality
   const faqItems = document.querySelectorAll('.faq-item');
@@ -132,23 +185,73 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.disabled = true;
 
       setTimeout(() => {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-        
         const formId = form.getAttribute('id');
+        
         if (formId === 'signin-form') {
-          showToast('Signed in successfully!', 'success');
-          setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+          const emailVal = form.querySelector('#email').value.trim();
+          const passwordVal = form.querySelector('#password').value.trim();
+          
+          // Get registered users
+          const users = JSON.parse(localStorage.getItem('users')) || [];
+          const matchedUser = users.find(u => u.email.toLowerCase() === emailVal.toLowerCase() && u.password === passwordVal);
+          
+          // Fallback credentials
+          const isDemo = emailVal.toLowerCase() === 'demo@bookcraft.ai' && passwordVal === 'password';
+          
+          if (matchedUser || isDemo) {
+            const sessionUser = matchedUser ? { name: matchedUser.name, email: matchedUser.email } : { name: 'Demo Author', email: 'demo@bookcraft.ai' };
+            localStorage.setItem('currentUser', JSON.stringify(sessionUser));
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            showToast('Signed in successfully!', 'success');
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+          } else {
+            showToast('Invalid email or password', 'error');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+          
         } else if (formId === 'create-account-form') {
-          showToast('Account created successfully!', 'success');
-          setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+          const fullnameVal = form.querySelector('#fullname').value.trim();
+          const emailVal = form.querySelector('#signup-email').value.trim();
+          const passwordVal = form.querySelector('#signup-password').value.trim();
+          
+          const users = JSON.parse(localStorage.getItem('users')) || [];
+          const emailExists = users.some(u => u.email.toLowerCase() === emailVal.toLowerCase()) || emailVal.toLowerCase() === 'demo@bookcraft.ai';
+          
+          if (emailExists) {
+            showToast('An account with this email already exists', 'error');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          } else {
+            // Register new user
+            const newUser = { name: fullnameVal, email: emailVal, password: passwordVal };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Login user
+            localStorage.setItem('currentUser', JSON.stringify({ name: fullnameVal, email: emailVal }));
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            showToast('Account created successfully!', 'success');
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+          }
+          
         } else if (formId === 'reset-password-form') {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
           showToast('Password reset link sent to your email!', 'success');
           setTimeout(() => { window.location.href = 'signin.html'; }, 1500);
         } else if (formId === 'confirm-reset-form') {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
           showToast('Password reset successfully!', 'success');
           setTimeout(() => { window.location.href = 'signin.html'; }, 1500);
         } else {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
           showToast('Action completed!', 'success');
         }
       }, 1200);
@@ -217,16 +320,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. Smooth Scroll for Anchor Links
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
       const targetId = link.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
-      
-      if (targetSection) {
-        const offsetPosition = targetSection.offsetTop - 80; // Header offset
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        try {
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            const offsetPosition = targetSection.offsetTop - 80; // Header offset
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        } catch (err) {
+          console.error("Invalid selector:", targetId, err);
+        }
       }
     });
   });

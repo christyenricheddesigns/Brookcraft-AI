@@ -4,6 +4,20 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // --- Route Guard ---
+  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  if (!currentUser) {
+    window.location.href = 'signin.html';
+    return;
+  }
+
+  // --- Dynamic Greeting Personalization ---
+  const heroTitle = document.querySelector('.home-hero .hero-title');
+  if (heroTitle && currentUser.name) {
+    const firstName = currentUser.name.split(' ')[0];
+    heroTitle.textContent = `Ready to Write, ${firstName}?`;
+  }
+
   // --- 1. Dynamic Routing & View Management ---
   const views = document.querySelectorAll('.dashboard-view');
   const breadcrumbs = document.getElementById('breadcrumbs');
@@ -94,6 +108,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  // Logout Navigation Handler
+  const logoutBtn = document.getElementById('menu-logout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('currentUser');
+      showToast('Logged out successfully!', 'success');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    });
+  }
 
   // Mobile Menu & Desktop Sidebar Toggling
   const sidebarToggle = document.getElementById('sidebar-toggle');

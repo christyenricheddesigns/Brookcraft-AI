@@ -461,6 +461,947 @@
                     </div>
                 </div>
 
+                <!-- 4. CREATE BOOK: STEP 3 (AI-GENERATED OUTLINE) -->
+                <div class="dashboard-view" id="view-step3">
+                    <div class="wizard-header">
+                        <h1 class="wizard-title">Create New Book</h1>
+                        <p class="wizard-subtitle">Let our AI help you craft the perfect book from start to finish</p>
+                    </div>
+
+                    <!-- Stepper Progress Bar -->
+                    <div class="stepper-card">
+                        <div class="stepper-labels">
+                            <span class="stepper-step">Step 3 of 4</span>
+                            <span class="stepper-pct">75% Complete</span>
+                        </div>
+                        <div class="stepper-progress-bar">
+                            <div class="stepper-progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Outline Card -->
+                    <div class="form-card outline-gen-card">
+                        <div class="outline-gen-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa;flex-shrink:0;">
+                                <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                            </svg>
+                            <h2 class="form-card-title">AI-Generated Outline</h2>
+                        </div>
+                        <p class="form-card-subtitle" style="margin-top:4px;">Review and customize your book outline</p>
+
+                        <!-- Empty / idle state -->
+                        <div class="outline-idle-state" id="outline-idle">
+                            <div class="outline-icon-box">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#outline-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <defs>
+                                        <linearGradient id="outline-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#8b5cf6"/>
+                                            <stop offset="100%" stop-color="#3b82f6"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="outline-idle-title">Generate AI Outline</h3>
+                            <p class="outline-idle-desc">Let our AI create a detailed outline based on your book details and preferences.</p>
+                            <button type="button" class="btn-generate-outline" id="btn-generate-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                </svg>
+                                Generate Outline
+                            </button>
+                        </div>
+
+                        <!-- Generated outline state (shown after generation) -->
+                        <div class="outline-generated-state" id="outline-generated" style="display:none;">
+                            <div class="outline-success-banner">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Successfully Generated
+                            </div>
+                            <div class="outline-chapters" id="outline-chapters"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="wizard-actions">
+                        <button type="button" class="btn-action-prev" id="btn-prev-to-step2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            <span>Previous Step</span>
+                        </button>
+                        <button type="button" class="btn-action-next" id="btn-next-to-cover">
+                            <span>Next</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4b. CREATE BOOK: STEP 4 (CHAPTER OUTLINE) -->
+                <div class="dashboard-view" id="view-step4">
+                    <div class="wizard-header">
+                        <h1 class="wizard-title">Create New Book</h1>
+                        <p class="wizard-subtitle">Let our AI help you craft the perfect book from start to finish</p>
+                    </div>
+
+                    <!-- Stepper Progress Bar -->
+                    <div class="stepper-card">
+                        <div class="stepper-labels">
+                            <span class="stepper-step">Step 4 of 4</span>
+                            <span class="stepper-pct">25% Complete</span>
+                        </div>
+                        <div class="stepper-progress-bar">
+                            <div class="stepper-progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="step4-grid">
+                        <!-- Left Column: Chapter Outline -->
+                        <div class="form-card chapter-outline-card">
+                            <div class="chapter-outline-header">
+                                <h2 class="form-card-title">Chapter Outline</h2>
+                                <span class="regenerate-link">Regenerate</span>
+                            </div>
+                            
+                            <div class="chapter-list">
+                                <div class="chapter-item gradient-border-active active" data-chapter="1">
+                                    <div class="chapter-info">
+                                        <div class="chapter-title">Chapter 1: The Discovery</div>
+                                        <div class="chapter-desc">The protagonist discovers an ancient artifact that changes everything.</div>
+                                    </div>
+                                    <div class="chapter-action">
+                                        <svg class="chapter-approved-icon" width="20" height="20" viewBox="0 0 24 24" fill="#3b82f6">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <div class="chapter-item" data-chapter="2">
+                                    <div class="chapter-info">
+                                        <div class="chapter-title">Chapter 2: First Contact</div>
+                                        <div class="chapter-desc">Initial encounter with mysterious forces triggered by the artifact.</div>
+                                    </div>
+                                    <div class="chapter-action">
+                                        <button type="button" class="chapter-approve-btn">Approve</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="chapter-item" data-chapter="3">
+                                    <div class="chapter-info">
+                                        <div class="chapter-title">Chapter 3: The Mentor</div>
+                                        <div class="chapter-desc">A wise guide appears to help navigate the new reality.</div>
+                                    </div>
+                                    <div class="chapter-action">
+                                        <svg class="chapter-approved-icon" width="20" height="20" viewBox="0 0 24 24" fill="#3b82f6">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="chapter-item" data-chapter="4">
+                                    <div class="chapter-info">
+                                        <div class="chapter-title">Chapter 4: Rising Stakes</div>
+                                        <div class="chapter-desc">The antagonist reveals themselves and the true danger emerges.</div>
+                                    </div>
+                                    <div class="chapter-action">
+                                        <button type="button" class="chapter-approve-btn">Approve</button>
+                                    </div>
+                                </div>
+
+                                <div class="chapter-item" data-chapter="5">
+                                    <div class="chapter-info">
+                                        <div class="chapter-title">Chapter 5: The Choice</div>
+                                        <div class="chapter-desc">A critical decision that will determine the fate of the world.</div>
+                                    </div>
+                                    <div class="chapter-action">
+                                        <button type="button" class="chapter-approve-btn">Approve</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn-add-chapter gradient-border-active">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                Add Chapter
+                            </button>
+                        </div>
+                        
+                        <!-- Right Column: Content Preview -->
+                        <div class="form-card content-preview-card">
+                            <div class="content-preview-header">
+                                <h2 class="form-card-title" id="preview-chapter-title">Chapter 1: The Discovery</h2>
+                                <div class="preview-header-actions">
+                                    <span class="preview-label">Content Preview</span>
+                                    <span class="edit-save-link" id="btn-edit-save-content">Edit</span>
+                                </div>
+                            </div>
+                            <div class="preview-textarea-container" id="preview-textarea-container">
+                                <textarea class="content-preview-textarea" id="chapter-content-textarea" readonly>The ancient artifact pulsed with mystical energy, sending waves of power through Aria's trembling hands. She had unearthed it from beneath the massive Elderwood tree, following the cryptic map the mysterious old woman had given her. Nothing could have prepared her for the overwhelming surge of magic that now flowed through her very soul.
+
+"This cannot be happening," she breathed, mesmerized as the glowing runes danced across the stone's surface. The entire forest seemed to respond to its awakening - leaves whispered secrets without wind, shadows moved with purpose and intent.
+
+The relic felt alive in her grasp, warm and pulsing like a heartbeat. Each luminous symbol told tales of forgotten magic, of powers that had vanished from the world long ago. Aria understood that this moment would forever change her destiny, though she could never have imagined the epic quest that awaited her.
+
+As the stone's radiance grew brighter in the moonlit clearing, she realized with growing certainty that she was no longer alone in the darkness...
+
+From the shadows stepped a figure cloaked in midnight blue, their eyes reflecting the same ethereal glow as the stone. "You've awakened it," they said, a voice like rustling leaves.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="wizard-actions">
+                        <button type="button" class="btn-action-prev" id="btn-prev-to-step3">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                            <span>Previous Step</span>
+                        </button>
+                        <button type="button" class="btn-action-next" id="btn-next-to-cover-from-4">
+                            <span>Next Step</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. COVER DESIGNER VIEW -->
+                <div class="dashboard-view cover-designer-view" id="view-cover-designer">
+
+                    <!-- Success banner (hidden until cover is generated) -->
+                    <div class="cover-success-banner" id="cover-success-banner" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Successfully Generated
+                    </div>
+
+                    <!-- Empty / initial state -->
+                    <div class="cover-empty-state" id="cover-empty-state">
+                        <div class="form-card" style="text-align:center; padding: 80px 40px;">
+                            <div class="outline-gen-header" style="justify-content:center; margin-bottom:8px;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa;">
+                                    <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                </svg>
+                                <h2 class="form-card-title">AI-Generated Book Cover</h2>
+                            </div>
+                            <p class="form-card-subtitle" style="margin-bottom:36px;">Review and customize your book Cover</p>
+                            <div class="outline-icon-box" style="margin:0 auto 16px;">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#cover-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <defs>
+                                        <linearGradient id="cover-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#8b5cf6"/>
+                                            <stop offset="100%" stop-color="#3b82f6"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="outline-idle-title">Generate AI Outline</h3>
+                            <p class="outline-idle-desc" style="max-width:420px;margin:0 auto 28px;">Let our AI create a detailed outline based on your book details and preferences.</p>
+                            <button type="button" class="btn-generate-outline" id="btn-generate-book-cover-empty">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                </svg>
+                                Generate Book Cover
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cover designer with style picker + preview (shown after initial generate) -->
+                    <div class="cover-designer-panel" id="cover-designer-panel" style="display:none;">
+                        <h1 class="cover-panel-title">AI-Generated Book Cover</h1>
+                        <p class="cover-panel-subtitle">Review and customize your book Cover</p>
+
+                        <div class="cover-designer-grid">
+                            <!-- Left: Style Picker -->
+                            <div class="cover-style-col">
+                                <h3 class="cover-section-label">Cover Style</h3>
+                                <div class="cover-book-info">
+                                    <div class="cover-book-title-text" id="cover-book-name">The Detective's Last Case</div>
+                                    <span class="cover-genre-badge" id="cover-genre-badge">Fantasy</span>
+                                    <p class="cover-book-desc-text">A gripping murder mystery in Victorian London...</p>
+                                </div>
+                                <div class="cover-style-grid">
+                                    <button type="button" class="cover-style-btn active" data-style="minimalist">
+                                        <span class="style-btn-name">Minimalist</span>
+                                        <span class="style-btn-desc">Clean and simple</span>
+                                    </button>
+                                    <button type="button" class="cover-style-btn" data-style="illustrated">
+                                        <span class="style-btn-name">Illustrated</span>
+                                        <span class="style-btn-desc">Digital art style</span>
+                                    </button>
+                                    <button type="button" class="cover-style-btn" data-style="realistic">
+                                        <span class="style-btn-name">Realistic</span>
+                                        <span class="style-btn-desc">Photorealistic style</span>
+                                    </button>
+                                    <button type="button" class="cover-style-btn" data-style="vintage">
+                                        <span class="style-btn-name">Vintage</span>
+                                        <span class="style-btn-desc">Classic book cover style</span>
+                                    </button>
+                                    <button type="button" class="cover-style-btn" data-style="fantasy">
+                                        <span class="style-btn-name">Fantasy</span>
+                                        <span class="style-btn-desc">Magical and mystical</span>
+                                    </button>
+                                    <button type="button" class="cover-style-btn" data-style="modern">
+                                        <span class="style-btn-name">Modern</span>
+                                        <span class="style-btn-desc">Contemporary design</span>
+                                    </button>
+                                </div>
+
+                                <div class="cover-additional-details">
+                                    <label class="form-label" style="margin-bottom:10px;display:block;">Additional Details (Optional)</label>
+                                    <textarea class="form-textarea-field" id="cover-additional-details" placeholder="Add details..." rows="3"></textarea>
+                                </div>
+
+                                <div class="cover-action-row">
+                                    <button type="button" class="btn-regen-cover" id="btn-regen-cover">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="23 4 23 10 17 10"></polyline>
+                                            <polyline points="1 20 1 14 7 14"></polyline>
+                                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                        </svg>
+                                        Regenerate Cover
+                                    </button>
+                                    <button type="button" class="btn-download-cover" id="btn-download-cover" title="Download Cover">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7 10 12 15 17 10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right: Preview -->
+                            <div class="cover-preview-col">
+                                <div class="cover-preview-header">
+                                    <span class="cover-preview-label">Preview</span>
+                                    <button type="button" class="btn-read-book" id="btn-read-book" style="display:none;">Read Book</button>
+                                    <span class="cover-preview-regen-hint" id="cover-preview-hint">Regenerate</span>
+                                </div>
+                                <!-- Empty preview placeholder -->
+                                <div class="cover-preview-empty" id="cover-preview-empty">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                    </svg>
+                                    <p>Click "Generate Cover" to create your book cover</p>
+                                </div>
+                                <!-- Generated cover image -->
+                                <div class="cover-preview-generated" id="cover-preview-generated" style="display:none;">
+                                    <div class="cover-book-mockup" id="cover-book-mockup">
+                                        <div class="book-cover-art">
+                                            <div class="book-cover-inner">
+                                                <div class="book-cover-bg" id="book-cover-bg"></div>
+                                                <div class="book-cover-text-overlay">
+                                                    <div class="book-cover-subtitle-top">PROFESSIONAL</div>
+                                                    <div class="book-cover-main-title" id="book-cover-title">SELF-HELP SED BVILLP</div>
+                                                    <div class="book-cover-tagline">Achieve Success Today and Thrive in the Era of Change</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Finish button -->
+                        <div style="text-align:right; margin-top:24px;">
+                            <button type="button" class="btn-action-next" id="btn-cover-finish" style="min-width:160px;">
+                                <span>View Book</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. YOUR BOOK IS READY VIEW -->
+                <div class="dashboard-view book-ready-view" id="view-book-ready">
+                    <div class="book-ready-success-banner">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Successfully Generated
+                    </div>
+                    <h1 class="book-ready-title">Your Book is Ready!</h1>
+                    <p class="book-ready-subtitle">Discover your AI-crafted masterpiece below. Every page tells a story waiting to be shared with the world.</p>
+
+                    <div class="book-ready-grid">
+                        <!-- Left: Book Content -->
+                        <div class="book-ready-main">
+                            <!-- Book meta card -->
+                            <div class="book-meta-card">
+                                <div class="book-meta-top">
+                                    <h2 class="book-meta-title" id="ready-book-title">The Digital Renaissance</h2>
+                                    <span class="book-completed-badge">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        Completed
+                                    </span>
+                                </div>
+                                <p class="book-meta-generated">Generated on 8/7/2025</p>
+                                <div class="book-meta-details">
+                                    <span class="book-meta-item">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                        Author: <strong>Christy Okeke</strong>
+                                    </span>
+                                    <span class="book-meta-item">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Genre: <span class="book-tag-badge" id="ready-book-genre">Science Fiction</span>
+                                    </span>
+                                    <span class="book-meta-item">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                        Chapters: <strong>12</strong>
+                                    </span>
+                                    <span class="book-meta-item">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                        Pages: <strong>248</strong>
+                                    </span>
+                                </div>
+                                <div class="book-meta-item" style="margin-top:10px;">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Estimated Reading Time: <strong>4 hours 30 minutes</strong>
+                                </div>
+                            </div>
+
+                            <!-- Overview section with pagination -->
+                            <div class="book-overview-card">
+                                <div class="book-overview-header">
+                                    <div class="book-overview-title-row">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        <h3 class="book-overview-heading">Overview</h3>
+                                    </div>
+                                    <p class="book-overview-section-label" id="overview-section-label">Section 1 of 4</p>
+                                    <div class="book-overview-nav">
+                                        <button type="button" class="btn-overview-nav" id="btn-overview-prev">Previous</button>
+                                        <button type="button" class="btn-overview-nav btn-overview-nav-active" id="btn-overview-next">
+                                            Next
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="book-overview-content" id="book-overview-content">
+                                    In the year 2087, humanity stands at the precipice of a new era. Technology has evolved beyond recognition, and artificial intelligence has become an integral part of daily life. The story follows Dr. Elena Vasquez, a pioneering neuroscientist who discovers a way to merge human consciousness with digital networks. As Elena delves deeper into her research, she uncovers a conspiracy that threatens the very fabric of society. Powerful corporations seek to control this new technology, while underground resistance movements fight to keep human consciousness free from digital manipulation. The narrative explores themes of identity, freedom, and what it truly means to be human in an age where the line between organic and artificial intelligence becomes increasingly blurred.
+                                </div>
+                                <!-- Section dots -->
+                                <div class="overview-dots" id="overview-dots">
+                                    <span class="dot active"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Download + Cover CTA -->
+                        <div class="book-ready-sidebar">
+                            <div class="download-card">
+                                <div class="download-card-header">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    <div>
+                                        <div class="download-title">Download Your Book</div>
+                                        <div class="download-subtitle">Choose your preferred format</div>
+                                    </div>
+                                </div>
+                                <div class="download-options">
+                                    <button type="button" class="download-option-btn" id="dl-pdf">
+                                        <div class="dl-icon dl-icon-pdf">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                        </div>
+                                        <div class="dl-info">
+                                            <div class="dl-format">Download PDF</div>
+                                            <div class="dl-desc">Perfect for reading</div>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="download-option-btn" id="dl-epub">
+                                        <div class="dl-icon dl-icon-epub">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                        </div>
+                                        <div class="dl-info">
+                                            <div class="dl-format">Download EPUB</div>
+                                            <div class="dl-desc">E-reader compatible</div>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="download-option-btn" id="dl-docx">
+                                        <div class="dl-icon dl-icon-docx">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                        </div>
+                                        <div class="dl-info">
+                                            <div class="dl-format">Download DOCX</div>
+                                            <div class="dl-desc">Editable format</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Create Book Cover CTA -->
+                            <div class="create-cover-cta-card">
+                                <div class="create-cover-icon-wrap">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#a78bfa;">
+                                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                                        <path d="M12 6V12L16 14"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="create-cover-cta-title">Create A Book Cover For Your Book</h4>
+                                <p class="create-cover-cta-desc">Design a stunning cover that captures your story's essence and attracts readers.</p>
+                                <button type="button" class="btn-generate-outline" style="width:100%;justify-content:center;" id="btn-go-to-cover-from-ready">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69h6.06l-4.91 3.57a1 1 0 0 0-.36 1.12L17.5 20 12 16.43 6.5 20l1.88-5.86a1 1 0 0 0-.36-1.12L3.11 9.45H9.17a1 1 0 0 0 .95-.69L12 3z"/>
+                                    </svg>
+                                    Generate Cover
+                                </button>
+                                <p class="create-cover-cta-caption">AI-powered • Professional quality • Instant results</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. MY BOOKS VIEW -->
+                <div class="dashboard-view" id="view-my-books">
+                    <div class="my-books-actions-bar">
+                        <div class="search-filter-wrap">
+                            <div class="search-input-container">
+                                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="my-books-search" placeholder="Search Books..." class="search-books-input">
+                            </div>
+                            <button class="btn-filter-books" id="btn-filter-books">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="btn-create-book-new" id="btn-create-book-grid">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>Create New Book</span>
+                        </button>
+                    </div>
+
+                    <div class="books-grid">
+                        <!-- Book 1 (Complete) -->
+                        <div class="book-card" data-book-id="1">
+                            <div class="book-card-cover-container">
+                                <div class="book-cover-mockup mockup-self-help">
+                                    <div class="book-cover-inner">
+                                        <div class="book-cover-bg"></div>
+                                        <div class="book-cover-text-overlay">
+                                            <div class="book-cover-subtitle-top">PROFESSIONAL</div>
+                                            <div class="book-cover-main-title">SELF-HELP SED BVILLP</div>
+                                            <div class="book-cover-tagline">Achieve Success Today and Thrive in the Everchanging Business landscape</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-complete">Complete</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 2 (Complete) -->
+                        <div class="book-card" data-book-id="2">
+                            <div class="book-card-cover-container">
+                                <div class="book-cover-mockup mockup-estatcs">
+                                    <div class="book-cover-inner">
+                                        <div class="book-cover-bg"></div>
+                                        <div class="book-cover-text-overlay">
+                                            <div class="book-cover-main-title">ESTATCS SACK</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-complete">Complete</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 3 (In Progress) -->
+                        <div class="book-card" data-book-id="3">
+                            <div class="book-card-cover-container placeholder-cover">
+                                <div class="no-cover-yet">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span>No cover yet</span>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-in-progress">In Progress</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 4 (Complete) -->
+                        <div class="book-card" data-book-id="4">
+                            <div class="book-card-cover-container">
+                                <div class="book-cover-mockup mockup-cook">
+                                    <div class="book-cover-inner">
+                                        <div class="book-cover-bg"></div>
+                                        <div class="book-cover-text-overlay">
+                                            <div class="book-cover-header-top">COMPLETELY REVISED TWENTIETH EDITION</div>
+                                            <div class="book-cover-main-title">How to Cook Everything</div>
+                                            <div class="book-cover-tagline">Over 2,000 Recipes, Tips & Techniques for you to try!</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-complete">Complete</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 5 (In Progress) -->
+                        <div class="book-card" data-book-id="5">
+                            <div class="book-card-cover-container placeholder-cover">
+                                <div class="no-cover-yet">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span>No cover yet</span>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-in-progress">In Progress</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 6 (Complete) -->
+                        <div class="book-card" data-book-id="6">
+                            <div class="book-card-cover-container">
+                                <div class="book-cover-mockup mockup-million">
+                                    <div class="book-cover-inner">
+                                        <div class="book-cover-bg"></div>
+                                        <div class="book-cover-text-overlay">
+                                            <div class="book-cover-main-title">A MILLION TO ONE</div>
+                                            <div class="book-cover-tagline">THE FASANO TRILOGY • BOOK TWO</div>
+                                            <div class="book-cover-author">TONY</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-complete">Complete</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 7 (Complete) -->
+                        <div class="book-card" data-book-id="7">
+                            <div class="book-card-cover-container">
+                                <div class="book-cover-mockup mockup-head">
+                                    <div class="book-cover-inner">
+                                        <div class="book-cover-bg"></div>
+                                        <div class="book-cover-text-overlay">
+                                            <div class="book-cover-main-title">GET OUT OF MY HEAD</div>
+                                            <div class="book-cover-author">CONI KNEPPER</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-complete">Complete</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book 8 (In Progress) -->
+                        <div class="book-card" data-book-id="8">
+                            <div class="book-card-cover-container placeholder-cover">
+                                <div class="no-cover-yet">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span>No cover yet</span>
+                                </div>
+                            </div>
+                            <div class="book-card-info">
+                                <span class="book-card-about">About this book</span>
+                                <div class="book-card-title-row">
+                                    <h3 class="book-card-title">Self Help Guide</h3>
+                                    <span class="status-badge badge-in-progress">In Progress</span>
+                                </div>
+                                <p class="book-card-desc">A heartwarming story of love and discovery...</p>
+                                <div class="book-card-stats">
+                                    <span>Pages <strong>189</strong></span>
+                                    <span><strong>15</strong> chapters</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. PROFILE SETTINGS VIEW -->
+                <div class="dashboard-view" id="view-profile">
+                    <div class="profile-header">
+                        <h1 class="profile-title">Profile Settings</h1>
+                        <p class="profile-subtitle">Manage your account and preferences</p>
+                    </div>
+
+                    <div class="profile-container">
+                        <!-- Profile Main Card -->
+                        <div class="profile-main-card">
+                            <div class="profile-avatar-info">
+                                <div class="profile-avatar-initials" id="profile-avatar-initials">JD</div>
+                                <div class="profile-name-email">
+                                    <h3 class="profile-user-name" id="profile-user-name">Jane Doe</h3>
+                                    <p class="profile-user-email" id="profile-user-email">jane.doe@email.com</p>
+                                    <button type="button" class="btn-change-photo">Change Photo</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-edit-profile">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                                <span>Edit Profile</span>
+                            </button>
+                        </div>
+
+                        <!-- Personal Info Box -->
+                        <div class="personal-info-card">
+                            <h2 class="personal-info-title">Personal Information</h2>
+                            <p class="personal-info-subtitle">Update your personal details and bio</p>
+
+                            <form class="profile-form" id="profile-form">
+                                <div class="form-row-grid">
+                                    <div class="form-group-profile">
+                                        <label class="form-label-profile">Full Name *</label>
+                                        <div class="input-icon-wrapper">
+                                            <svg class="input-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                            <input type="text" id="profile-full-name" class="profile-input" value="Christiana" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-profile">
+                                        <label class="form-label-profile">Last Name *</label>
+                                        <div class="input-icon-wrapper">
+                                            <svg class="input-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                            <input type="text" id="profile-last-name" class="profile-input" value="Bini-okoh" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row-grid">
+                                    <div class="form-group-profile">
+                                        <label class="form-label-profile">Phone Number *</label>
+                                        <div class="input-icon-wrapper">
+                                            <svg class="input-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                            </svg>
+                                            <input type="text" id="profile-phone" class="profile-input" value="+2348144684437" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-profile">
+                                        <label class="form-label-profile">Email *</label>
+                                        <div class="input-icon-wrapper">
+                                            <svg class="input-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                            <input type="email" id="profile-email" class="profile-input" value="christyenriched@gmail.com" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group-profile">
+                                    <label class="form-label-profile">Bio</label>
+                                    <textarea id="profile-bio" class="profile-textarea" placeholder="Enter your full name"></textarea>
+                                </div>
+
+                                <div class="profile-form-actions">
+                                    <button type="submit" class="btn-save-profile">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. PREVIEW BOOK VIEW -->
+                <div class="dashboard-view" id="view-preview-book">
+                    <div class="preview-layout-grid">
+                        <div class="preview-reader-col">
+                            <div class="reader-top-bar">
+                                <div class="reader-title-area">
+                                    <button type="button" class="btn-back-to-books" id="btn-back-to-books" title="Go back to My Books">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                                            <polyline points="12 19 5 12 12 5"></polyline>
+                                        </svg>
+                                    </button>
+                                    <div>
+                                        <div class="reader-book-title" id="preview-reader-title">Learn React Development</div>
+                                        <div class="reader-book-subtitle-line">
+                                            <span class="reader-author">Code Master</span>
+                                            <span class="tag-badge badge-programming">Programming</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="reader-controls-right">
+                                    <div class="font-size-adjuster">
+                                        <button type="button" class="btn-font-dec" id="btn-font-dec">−</button>
+                                        <span class="font-size-value" id="font-size-val">16</span>
+                                        <button type="button" class="btn-font-inc" id="btn-font-inc">+</button>
+                                    </div>
+                                    <button type="button" class="btn-reader-download" id="btn-reader-download" title="Download PDF">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7 10 12 15 17 10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="reader-progress-section">
+                                <div class="reader-progress-meta" id="reader-progress-text">8% • Chapter 1 of 12</div>
+                                <div class="reader-progress-bar">
+                                    <div class="reader-progress-fill" id="reader-progress-fill" style="width: 8%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="reader-content-scroll" id="reader-content-pane">
+                                <div class="reader-chapter-badge">Chapter 1</div>
+                                <h2 class="reader-chapter-title" id="reader-chapter-title">Getting Started with React</h2>
+                                <div class="reader-text-body" id="reader-text-body" style="font-size: 16px;">
+                                    <p>React has revolutionized the way we build user interfaces, making it possible to create complex, interactive applications with greater ease and maintainability than ever before. At its core, React is about components—reusable pieces of UI that encapsulate their own state and logic. This component-based architecture allows developers to build applications that are both scalable and maintainable.</p>
+                                    <p>In this comprehensive guide, we'll start from the very beginning, assuming no prior knowledge of React. You'll learn the fundamental concepts that make React so powerful: JSX, components, props, state, and the component lifecycle. But we won't stop at the basics. By the end of this book, you'll understand advanced concepts like hooks, context, and performance optimization. You'll be able to build real-world applications that are both beautiful and functional. The journey from React beginner to proficient developer is challenging but incredibly rewarding. Let's begin by setting up your development environment and writing your first React component.</p>
+                                    <p>React has revolutionized the way we build user interfaces, making it possible to create complex, interactive applications with greater ease and maintainability than ever before. At its core, React is about components—reusable pieces of UI that encapsulate their own state and logic. This component-based architecture allows developers to build applications that are both scalable and maintainable.</p>
+                                    <p>In this comprehensive guide, we'll start from the very beginning, assuming no prior knowledge of React. You'll learn the fundamental concepts that make React so powerful: JSX, components, props, state, and the component lifecycle. But we won't stop at the basics. By the end of this book, you'll understand advanced concepts like hooks, context, and performance optimization. You'll be able to build real-world applications that are both beautiful and functional. The journey from React beginner to proficient developer is challenging but incredibly rewarding. Let's begin by setting up your development environment and writing your first React component.</p>
+                                </div>
+                            </div>
+
+                            <div class="reader-footer-nav">
+                                <button type="button" class="btn-prev-chapter" id="btn-prev-chapter" disabled>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                    <span>Previous Chapter</span>
+                                </button>
+                                <span class="reader-footer-chapter-label" id="reader-footer-chapter-label">Chapter 1 of 12</span>
+                                <button type="button" class="btn-next-chapter" id="btn-next-chapter">
+                                    <span>Next Chapter</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="preview-sidebar-col">
+                            <div class="preview-sidebar-cover-wrapper" id="preview-sidebar-cover-wrapper">
+                                <div class="placeholder-cover-sidebar" id="sidebar-placeholder-cover">
+                                    <div class="no-cover-yet">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <polyline points="21 15 16 10 5 21"></polyline>
+                                        </svg>
+                                        <span>No cover yet</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="preview-sidebar-info">
+                                <span class="sidebar-info-label">About this book</span>
+                                <p class="sidebar-info-desc" id="preview-sidebar-desc">A heartwarming story of love and discovery...</p>
+                                <div class="sidebar-info-stats">
+                                    <div class="sidebar-stat-item">
+                                        <span>Pages</span>
+                                        <strong id="preview-sidebar-pages">189</strong>
+                                    </div>
+                                    <div class="sidebar-stat-item">
+                                        <span>Chapters</span>
+                                        <strong id="preview-sidebar-chapters">15</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
